@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Dashboard Pro</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-left">
+                <h1><i class="fas fa-tachometer-alt"></i> Personal Dashboard</h1>
+                <p id="currentDateTime"></p>
+            </div>
+            <div class="header-right">
+                <button id="themeToggle" class="theme-btn">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button id="fullscreenBtn" class="fullscreen-btn">
+                    <i class="fas fa-expand"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Dashboard Grid -->
+        <main class="dashboard-grid">
+            <!-- Weather Widget -->
+            <div class="widget weather-widget" data-widget="weather">
+                <div class="widget-header">
+                    <h3><i class="fas fa-cloud-sun"></i> Weather</h3>
+                    <button class="widget-refresh" data-refresh="weather">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                </div>
+                <div class="widget-content">
+                    <div class="weather-search">
+                        <input type="text" id="cityInput" placeholder="Enter city name...">
+                        <button id="getWeatherBtn"><i class="fas fa-search"></i></button>
+                    </div>
+                    <div id="weatherDisplay" class="weather-display">
+                        <div class="weather-placeholder">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <p>Enter a city to get weather info</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Advanced Todo Widget -->
+            <div class="widget todo-widget" data-widget="todo">
+                <div class="widget-header">
+                    <h3><i class="fas fa-tasks"></i> Smart Todo</h3>
+                    <button class="widget-clear" data-clear="todo">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+                <div class="widget-content">
+                    <div class="todo-input-section">
+                        <input type="text" id="todoInput" placeholder="Add a new task...">
+                        <select id="prioritySelect">
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                        <button id="addTodoBtn"><i class="fas fa-plus"></i></button>
+                    </div>
+                    <div class="todo-filters">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="active">Active</button>
+                        <button class="filter-btn" data-filter="completed">Completed</button>
+                        <button class="filter-btn" data-filter="high">High Priority</button>
+                    </div>
+                    <ul id="todoList" class="todo-list"></ul>
+                    <div class="todo-stats">
+                        <span id="todoCount">0 tasks</span>
+                        <span id="completedCount">0 completed</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Advanced Calculator -->
+            <div class="widget calculator-widget" data-widget="calculator">
+                <div class="widget-header">
+                    <h3><i class="fas fa-calculator"></i> Calculator Pro</h3>
+                    <button class="widget-minimize" data-minimize="calculator">
+                        <i class="fas fa-minus"></i>
+                    </button>
+                </div>
+                <div class="widget-content">
+                    <div class="calculator">
+                        <div class="calculator-display">
+                            <div id="calcHistory" class="calc-history"></div>
+                            <input type="text" id="calcDisplay" readonly>
+                        </div>
+                        <div class="calculator-buttons">
+                            <button class="calc-btn operator" onclick="clearCalculator()">C</button>
+                            <button class="calc-btn operator" onclick="clearEntry()">CE</button>
+                            <button class="calc-btn operator" onclick="backspace()">⌫</button>
+                            <button class="calc-btn operator" onclick="appendOperator('/')">/</button>
+                            
+                            <button class="calc-btn number" onclick="appendNumber('7')">7</button>
+                            <button class="calc-btn number" onclick="appendNumber('8')">8</button>
+                            <button class="calc-btn number" onclick="appendNumber('9')">9</button>
+                            <button class="calc-btn operator" onclick="appendOperator('*')">×</button>
+                            
+                            <button class="calc-btn number" onclick="appendNumber('4')">4</button>
+                            <button class="calc-btn number" onclick="appendNumber('5')">5</button>
+                            <button class="calc-btn number" onclick="appendNumber('6')">6</button>
+                            <button class="calc-btn operator" onclick="appendOperator('-')">-</button>
+                            
+                            <button class="calc-btn number" onclick="appendNumber('1')">1</button>
+                            <button class="calc-btn number" onclick="appendNumber('2')">2</button>
+                            <button class="calc-btn number" onclick="appendNumber('3')">3</button>
+                            <button class="calc-btn operator" onclick="appendOperator('+')">+</button>
+                            
+                            <button class="calc-btn number" onclick="appendNumber('0')">0</button>
+                            <button class="calc-btn number" onclick="appendNumber('.')">.</button>
+                            <button class="calc-btn function" onclick="percentage()">%</button>
+                            <button class="calc-btn equals" onclick="calculate()">=</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Notes Widget -->
+            <div class="widget notes-widget" data-widget="notes">
+                <div class="widget-header">
+                    <h3><i class="fas fa-sticky-note"></i> Quick Notes</h3>
+                    <button class="widget-save" data-save="notes">
+                        <i class="fas fa-save"></i>
+                    </button>
+                </div>
+                <div class="widget-content">
+                    <div class="notes-toolbar">
+                        <button id="boldBtn" class="format-btn"><i class="fas fa-bold"></i></button>
+                        <button id="italicBtn" class="format-btn"><i class="fas fa-italic"></i></button>
+                        <button id="underlineBtn" class="format-btn"><i class="fas fa-underline"></i></button>
+                        <button id="clearNotesBtn" class="format-btn"><i class="fas fa-eraser"></i></button>
+                    </div>
+                    <textarea id="notesArea" placeholder="Write your notes here..."></textarea>
+                    <div class="notes-info">
+                        <span id="charCount">0 characters</span>
+                        <span id="wordCount">0 words</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timer & Stopwatch Widget -->
+            <div class="widget timer-widget" data-widget="timer">
+                <div class="widget-header">
+                    <h3><i class="fas fa-clock"></i> Timer & Stopwatch</h3>
+                </div>
+                <div class="widget-content">
+                    <div class="timer-tabs">
+                        <button class="timer-tab active" data-tab="pomodoro">Pomodoro</button>
+                        <button class="timer-tab" data-tab="stopwatch">Stopwatch</button>
+                    </div>
+                    
+                    <div id="pomodoroTab" class="timer-content active">
+                        <div class="timer-display">
+                            <div id="pomodoroDisplay">25:00</div>
+                            <div class="timer-label">Focus Time</div>
+                        </div>
+                        <div class="timer-controls">
+                            <button id="pomodoroStart" class="timer-btn start">
+                                <i class="fas fa-play"></i> Start
+                            </button>
+                            <button id="pomodoroReset" class="timer-btn reset">
+                                <i class="fas fa-redo"></i> Reset
+                            </button>
+                        </div>
+                        <div class="pomodoro-stats">
+                            <span>Sessions: <span id="pomodoroSessions">0</span></span>
+                        </div>
+                    </div>
+                    
+                    <div id="stopwatchTab" class="timer-content">
+                        <div class="timer-display">
+                            <div id="stopwatchDisplay">00:00:00</div>
+                            <div class="timer-label">Elapsed Time</div>
+                        </div>
+                        <div class="timer-controls">
+                            <button id="stopwatchStart" class="timer-btn start">
+                                <i class="fas fa-play"></i> Start
+                            </button>
+                            <button id="stopwatchStop" class="timer-btn stop">
+                                <i class="fas fa-pause"></i> Stop
+                            </button>
+                            <button id="stopwatchReset" class="timer-btn reset">
+                                <i class="fas fa-redo"></i> Reset
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Stats Widget -->
+            <div class="widget stats-widget" data-widget="stats">
+                <div class="widget-header">
+                    <h3><i class="fas fa-chart-bar"></i> Quick Stats</h3>
+                </div>
+                <div class="widget-content">
+                    <div class="stat-item">
+                        <div class="stat-icon"><i class="fas fa-tasks"></i></div>
+                        <div class="stat-info">
+                            <div class="stat-number" id="totalTasks">0</div>
+                            <div class="stat-label">Total Tasks</div>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+                        <div class="stat-info">
+                            <div class="stat-number" id="completedTasks">0</div>
+                            <div class="stat-label">Completed</div>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                        <div class="stat-info">
+                            <div class="stat-number" id="focusTime">0</div>
+                            <div class="stat-label">Focus Sessions</div>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon"><i class="fas fa-file-alt"></i></div>
+                        <div class="stat-info">
+                            <div class="stat-number" id="notesCount">0</div>
+                            <div class="stat-label">Notes Saved</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+            <p>Personal Dashboard Pro - Built with modern web technologies</p>
+            <p>Created on 2025-09-09</p>
+        </footer>
+    </div>
+
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-spinner"></div>
+        <p>Loading Dashboard...</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
